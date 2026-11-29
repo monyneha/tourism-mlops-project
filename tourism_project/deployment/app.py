@@ -22,7 +22,7 @@ def load_model():
     return joblib.load(MODEL_PATH)
 
 
-st.title("" Wellness Tourism Package Predictor")
+st.title("Wellness Tourism Package Predictor")
 st.write(
     "Enter a customer's details to estimate how likely they are to purchase the "
     "**Wellness Tourism Package**, so the sales team can prioritise who to contact."
