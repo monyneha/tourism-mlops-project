@@ -109,11 +109,17 @@ jobs:
           python-version: "3.11"
       - name: Install App Dependencies
         run: pip install -r tourism_project/deployment/requirements.txt
+      - name: Show deployment folder
+        run: |
+          git log -1 --oneline
+          ls -la tourism_project/deployment
       - name: Smoke Test Streamlit App
         run: |
           python - <<'EOF'
           from streamlit.testing.v1 import AppTest
           at = AppTest.from_file("tourism_project/deployment/app.py", default_timeout=60).run()
+          print("Messages shown by the app:", [e.value for e in at.error])
+          print("Buttons found:", len(at.button))
           assert not at.exception, at.exception
           at.button[0].click().run()
           assert not at.exception, at.exception
